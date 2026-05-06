@@ -15,22 +15,16 @@ python3 -m http.server 4173
 然后打开：
 
 ```text
-http://localhost:4173/mp4-to-mp3-site/
+http://localhost:4173/
 ```
 
 ## 部署到 GitHub Pages
 
-1. 把仓库推送到 GitHub。
-2. 打开仓库的 Settings → Pages。
-3. Source 选择 `GitHub Actions`。
-4. 推送后打开 Actions，等待 `Deploy converter to GitHub Pages` 成功。
-5. 成功后访问：
+这个仓库是组织首页仓库，名称应为 `mp4mp3tools.github.io`。推送到 `main` 后，GitHub Pages 会把仓库根目录发布到：
 
 ```text
-https://你的用户名.github.io/你的仓库名/
+https://mp4mp3tools.github.io/
 ```
-
-仓库已包含 `.github/workflows/pages.yml`，会把 `mp4-to-mp3-site/` 作为网站根目录发布。
 
 ## 注意
 
