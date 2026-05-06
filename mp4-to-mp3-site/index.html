@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MP4 转 MP3</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="converter" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Browser audio converter</p>
+          <h1 id="page-title">MP4 转 MP3</h1>
+          <p class="lede">选择一个 MP4 文件，在浏览器本地提取音频并生成 MP3。</p>
+        </div>
+
+        <form class="drop-zone" id="dropZone">
+          <input id="fileInput" type="file" accept="video/mp4,video/*" hidden>
+          <button class="pick-button" id="pickButton" type="button">选择 MP4 文件</button>
+          <p class="file-hint" id="fileHint">也可以把文件拖到这里</p>
+        </form>
+
+        <div class="file-card" id="fileCard" hidden>
+          <div>
+            <span class="label">当前文件</span>
+            <strong id="fileName">-</strong>
+          </div>
+          <span id="fileSize">-</span>
+        </div>
+
+        <div class="controls">
+          <button class="convert-button" id="convertButton" type="button" disabled>转换为 MP3</button>
+          <a class="download-button" id="downloadLink" hidden>下载 MP3</a>
+        </div>
+
+        <div class="progress-wrap" aria-live="polite">
+          <div class="progress-bar" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <p id="statusText">等待选择文件</p>
+        </div>
+
+        <p class="privacy-note">文件不会离开你的浏览器。首次使用需要下载 ffmpeg.wasm 运行文件，可能会等几秒。</p>
+      </section>
+    </main>
+
+    <script src="./vendor/ffmpeg/ffmpeg.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light;
+  --ink: #17201a;
+  --muted: #5f6f66;
+  --line: #d6ded8;
+  --paper: #fbfcf9;
+  --panel: #ffffff;
+  --accent: #087a71;
+  --accent-dark: #055a55;
+  --accent-soft: #dff4ef;
+  --warning: #a94711;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(140deg, rgba(8, 122, 113, 0.16), transparent 35%),
+    linear-gradient(320deg, rgba(169, 71, 17, 0.14), transparent 34%),
+    var(--paper);
+  color: var(--ink);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.converter {
+  width: min(720px, 100%);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(23, 32, 26, 0.12);
+  padding: clamp(22px, 5vw, 44px);
+}
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4.8rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.lede {
+  max-width: 560px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.drop-zone {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 34px 18px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background: rgba(223, 244, 239, 0.34);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.drop-zone.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pick-button,
+.convert-button,
+.download-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 20px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.pick-button {
+  background: var(--ink);
+  color: #fff;
+}
+
+.convert-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.convert-button:disabled {
+  cursor: not-allowed;
+  background: #a9b7b0;
+}
+
+.download-button {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.file-hint,
+.privacy-note,
+#statusText {
+  margin: 0;
+  color: var(--muted);
+}
+
+.file-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.file-card strong {
+  display: block;
+  max-width: 430px;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.progress-wrap {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.progress-bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6ebe7;
+}
+
+.progress-bar span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--warning));
+  transition: width 180ms ease;
+}
+
+.privacy-note {
+  margin-top: 22px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .file-card,
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pick-button,
+  .convert-button,
+  .download-button {
+    width: 100%;
+  }
+}
